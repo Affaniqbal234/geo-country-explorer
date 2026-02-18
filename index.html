@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive map displaying country information with search, filter, and detailed statistics">
+    <title>Country Information Map</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="anonymous"/>
+    
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+          crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+          crossorigin="anonymous"/>
+    
+    <!-- Application CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Theme Color for PWA -->
+    <meta name="theme-color" content="#3388ff">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+</head>
+<body>
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Loading country data...</p>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Country Information Map</h1>
+            <div class="header-controls">
+                <button id="choropleth-toggle" class="btn btn-secondary" aria-pressed="false">
+                    Population Density
+                </button>
+                <button id="export-btn" class="btn btn-secondary" aria-label="Export data to CSV">
+                    Export CSV
+                </button>
+                <button id="print-btn" class="btn btn-secondary" aria-label="Print report">
+                    Print
+                </button>
+            </div>
+        </header>
+
+        <!-- Sidebar (Desktop) / Controls Panel (Mobile) -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-content">
+                <!-- Search -->
+                <div class="search-container">
+                    <label for="country-search" class="sr-only">Search countries</label>
+                    <input 
+                        type="search" 
+                        id="country-search" 
+                        class="search-input"
+                        placeholder="Search countries..."
+                        role="searchbox"
+                        aria-autocomplete="list"
+                        aria-controls="search-suggestions"
+                        aria-label="Search for countries by name"
+                    />
+                    <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Country suggestions"></div>
+                </div>
+
+                <!-- Region Filter -->
+                <div class="filter-container">
+                    <label for="region-filter">Filter by Region:</label>
+                    <select id="region-filter" class="filter-select" aria-label="Filter countries by region">
+                        <option value="All">All Regions</option>
+                    </select>
+                </div>
+
+                <!-- Info Panel Placeholder -->
+                <div id="info-panel" class="info-panel" role="dialog" aria-modal="false" aria-labelledby="country-name" hidden>
+                    <button class="close-btn" aria-label="Close country information">×</button>
+                    <div class="info-content">
+                        <!-- Content will be dynamically inserted -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main id="map-container" class="map-container">
+            <div id="map" class="map" role="application" aria-label="Interactive country map"></div>
+            
+            <!-- Choropleth Legend -->
+            <div id="legend" class="legend" hidden>
+                <h3>Population Density</h3>
+                <div class="legend-scale">
+                    <!-- Legend items will be dynamically inserted -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Sheet (Mobile) -->
+        <div id="bottom-sheet" class="bottom-sheet" hidden>
+            <div class="bottom-sheet-handle"></div>
+            <div class="bottom-sheet-content">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Message Container -->
+    <div id="error-container" class="error-container" role="alert" aria-live="assertive" hidden></div>
+
+    <!-- Status Messages (Screen Reader) -->
+    <div id="status-message" class="sr-only" role="status" aria-live="polite"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin="anonymous"></script>
+    
+    <!-- Leaflet MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+            crossorigin="anonymous"></script>
+
+    <!-- Application JavaScript Modules -->
+    <script src="js/event-bus.js?v=5"></script>
+    <script src="js/utils.js?v=5"></script>
+    <script src="js/data-manager.js?v=5"></script>
+    <script src="js/map-manager.js?v=5"></script>
+    <script src="js/ui-manager.js?v=5"></script>
+    <script src="js/url-manager.js?v=5"></script>
+    <script src="js/main.js?v=5"></script>
+</body>
+</html>
