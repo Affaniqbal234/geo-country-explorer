@@ -1,11 +1,23 @@
-# 🌍 Geo Country Explorer
+<h1 align="center">🌍 Geo Country Explorer</h1>
 
-An interactive web application for exploring countries worldwide. Search, filter, visualize population density, and discover detailed country information.
+<p align="center">An interactive web application for exploring countries worldwide. Search, filter, visualize population density, and discover detailed country information.</p>
 
-[![Live Demo](https://img.shields.io/badge/demo-live-success)](https://affaniqbal234.github.io/geo-country-explorer)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://geo-country-explorer-livid.vercel.app/"><img src="https://img.shields.io/badge/demo-live-success" alt="Live Demo"></a>
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-f7df1e?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-orange?logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-blue?logo=css3&logoColor=white" alt="CSS3">
+  <a href="https://github.com/Affaniqbal234/geo-country-explorer"><img src="https://img.shields.io/badge/github-repo-181717?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/Affaniqbal234/geo-country-explorer/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="License"></a>
+</p>
+
+<br/>
+
+> **Live demo:** [geo-country-explorer-livid.vercel.app](https://geo-country-explorer-livid.vercel.app/)
 
 ![Screenshot1](assets/screenshots/1.png)
+
+---
 
 ## Features
 
@@ -99,7 +111,3 @@ python -m http.server 3000  # Use different port
 ## License
 
 MIT License - see [LICENSE](LICENSE) file.
-
-## Contributions
-
-Feel free to contribute to this project and help me improve this project
